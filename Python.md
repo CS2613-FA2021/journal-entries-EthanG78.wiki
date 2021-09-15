@@ -1,5 +1,18 @@
 # Python Journal
 As taken from Python's [website](https://www.python.org/), "Python is a programming language that lets you work quickly and integrate systems more effectively". It is an interpreted language that allows for code to be exectued from directly within its interpreter window, or from a special Python script with the .py extension and ```python``` command. Python is appllicable within many domains, and therefore is an extremely useful language to learn. This jounral document will detail specific things I have learned about the language in my time using it, and will serve as a reference for anyone trying to pickup the language. 
 
+## Variables
+Python allows for programmers to assign values of different types to named variables. These variables allow programers to reuse values throughout their program more than once without having to retype the value every time. To declare a variable in python, simply type the name of the variable you wish to create and assign it to a value. Python supports several types of values, the most important of which are discussed in (types)[]. Variable names in Python can be a string of letters and numbers of any length, as long as the variable name starts with a letter.
+```python
+message = "Hello World!"
+luckyNumber = 9
+```
+As can be seen from the code snippets above, Python does not require the type of a variable to be stated in its declaration. This differs from many other programming lanugage. Another thing to note is the lack of semicolons. Python does not require semicolons to terminate statements, and this will be seen through the code snippets in this journal.
+
+## Conditionals 
+
+## Functions
+
+
 ---
 Written By: Ethan Garnier
