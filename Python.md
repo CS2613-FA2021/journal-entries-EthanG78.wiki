@@ -23,9 +23,27 @@ name = "ethan"
 Different types allow for different operations on them, which will be seen in the future. 
 
 ## Conditionals 
+Python supports the traditional conditional statements found in many other programming languages. One main difference is that the Python syntax does not utilize parenthesis and requires a colon at the end of a conditional statement.
+```python
+if age > 9:
+    print("I am older than 9!")
+elif:
+    print("I am younger than 9")
+```
+It should also be noted that instead of ```else if```, Python uses the keyword ```elif```.
 
 ## Functions
+Functions in Python are separated into two parts: the function header and the function body. The function header consists of the ```def``` keyword that establishes the definition of a new Python function. This keyword is then followed by the name of the function, a set of opening and closing parentheses, and a colon. If the function takes in any parameters, these parameters can be found within the parentheses of the function header. The body of the function defines the actions that the function will perform when called, and is indicated by an indentation under the function header.
+```python
+def testFunc(param1, param2):
+    # do something
+```
+The function defined above has the name testFunc and accepts two parameters named param1 and param2.
 
+A function may be called by simply typing out the name of the function with the parameters within a pair of parentheses.
+```python
+testFunc(param1, param2)
+```
 
 ---
 Written By: Ethan Garnier
