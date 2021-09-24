@@ -45,5 +45,12 @@ A function may be called by simply typing out the name of the function with the 
 testFunc(param1, param2)
 ```
 
+## Classes and Inheritance
+Python allows for the creation of user defined types and objects through classes. This is very similar to other object-oriented programming languages like Java or C++. Instances of these user defined types can then be created in other Python programs. To define a class, create a new Python file names myclass.py (make the name whatever you want) and include the following Python code:
+```python
+class myclass(object):
+    # class related code
+```
+
 ---
 Written By: Ethan Garnier
