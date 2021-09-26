@@ -77,7 +77,7 @@ Being able to properly use classes and their methods in Python allows programmer
 ## Inheritance
 The [thinkPython textbook](https://greenteapress.com/thinkpython2/thinkpython2.pdf) describes inheritance as: "the ability to define a new class that is a modified version of an existing class" (pg. 172). This is a very common practice within object-oriented programming and is a feature found in many other object-oriented programming languages. It is called inheritance because the new class being defined, called the child class, inherits all of the methods and variables from the existing class, called the parent. This can be extremely useful when trying to model real world objects. An easy example could be if you had a Pet class and wanted to created two other classes, Dog and Cat. Both the Dog class and Cat class would be children to the Pet class since they are both pets, but not all pets are Dogs or Cats so both the Dog and Cat class definitions can have their own Dog/Cat specific methods and variables!
 
-Going off of the previous example, say we have a Pet class defined in Pet.py. Lets create two new child classes called Dog in Dog.py and Cat in Cat.py. To define these two classes we would use the following code:\n
+Going off of the previous example, say we have a Pet class defined in Pet.py. Lets create two new child classes called Dog in Dog.py and Cat in Cat.py. To define these two classes we would use the following code:</br>
 Dog.py
 ```python
 from Pet import pet
