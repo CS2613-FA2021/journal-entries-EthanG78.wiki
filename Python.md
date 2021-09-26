@@ -62,7 +62,7 @@ def __init__(self, arg1, arg2, ...):
     var2 = arg2
     ...
 ```
-This constructor is called whenever a new object of that class is created, and can be supplied any number of arguments for use within the method. Methods are very similar to functions, except that they must be defined within the class body. This ensures the relation between the class and the method. Another key difference between class methods and functions is that invoking class methods is done differently. For example use the myclass class we defined prevously. Say that myclass has a method called printHello() that prints "Hello World!" to the command line. To invoke this method you must do the following:
+This constructor is called whenever a new object of that class is created, and can be supplied any number of arguments for use within the method. Methods are very similar to functions, except that they must be defined within the class body. This ensures the relation between the class and the method. Another key difference between class methods and functions is that invoking class methods is done differently. For example, use the myclass class we defined prevously. Say that myclass has a method called printHello() that prints "Hello World!" to the command line. To invoke this method you must do the following:
 ```python
 test = myclass()  # test now refers to an instance of the myclass object
 test.printHello() # prints "Hello World!" to the command line via myclass method
@@ -75,6 +75,40 @@ def printHello(self):
 Being able to properly use classes and their methods in Python allows programmers to model real world objects and break their programs down into logical components. Another powerful use of Python's object oriented design is [inheritance](https://github.com/CS2613-FA2021/journal-entries-EthanG78/wiki/Python#inheritance), which is covered in the next section.
 
 ## Inheritance
+The [thinkPython textbook](https://greenteapress.com/thinkpython2/thinkpython2.pdf) describes inheritance as: "the ability to define a new class that is a modified version of an existing class" (pg. 172). This is a very common practice within object-oriented programming and is a feature found in many other object-oriented programming languages. It is called inheritance because the new class being defined, called the child class, inherits all of the methods and variables from the existing class, called the parent. This can be extremely useful when trying to model real world objects. An easy example could be if you had a Pet class and wanted to created two other classes, Dog and Cat. Both the Dog class and Cat class would be children to the Pet class since they are both pets, but not all pets are Dogs or Cats so both the Dog and Cat class definitions can have their own Dog/Cat specific methods and variables!
 
+Going off of the previous example, say we have a Pet class defined in Pet.py. Lets create two new child classes called Dog in Dog.py and Cat in Cat.py. To define these two classes we would use the following code:
+Dog.py
+```python
+from Pet import pet
+
+class Dog(Pet):
+    # Dog specific methods and variables
+```
+Cat.py
+```python
+from Pet import Pet
+
+class Cat(Pet):
+    # Cat specific methods and variables
+```
+We now have two new classes that can call any of the methods from their parent class, but can also define their own new methods for themselves! Say that the Pet class has a method called printHello() that prints "Hello World!" to the command line, then the following code is completely valid:
+```python
+whiskers = Cat() # instantiate a new Cat object
+sam = Dog() # instantiate a new Dog object
+whiskers.printHello() # prints "Hello World!" to the command line
+sam.printHello() # prints "Hello World!" to the command line
+```
+Now, if no new constructor is specified, the child class will use the parent class's constructor when instantiated. It is very common that you want a child class to have its own constructor, but still instantiate alot of the same variables as its parent constructor. This can be done with the ```super()``` keyword. ```super()``` allows the programmer to access any of the parent class's methods. Therefore, if our Pet class instantiates the name and age of the pet in its constructor, but we wanted our Dog class to instantiate a new dogBreed variable in its constructor, we could define the Dog constructor as follows:
+```python
+def __init__(self, name, age, dogBreed)
+    super().__init__(name, age)
+    self.dogBreed = dogBreed
+```
+The above code snippet will call the parent class's constructor and pass to it the name and age of the Pet, then set the dogBreed of the current Dog object to whatever was passed to the Dog's constructor.
+```python
+freddie = Dog("Freddie", 4, "wiener")
+```
+Inheritance is an extremely useful feature of Python that limits rewriting code and helps the programmer model real world objects. 
 ---
 Written By: Ethan Garnier
