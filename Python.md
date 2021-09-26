@@ -45,12 +45,36 @@ A function may be called by simply typing out the name of the function with the 
 testFunc(param1, param2)
 ```
 
-## Classes and Inheritance
+## Classes
 Python allows for the creation of user defined types and objects through classes. This is very similar to other object-oriented programming languages like Java or C++. Instances of these user defined types can then be created in other Python programs. To define a class, create a new Python file names myclass.py (make the name whatever you want) and include the following Python code:
 ```python
 class myclass(object):
     # class related code
 ```
+This creates the structure of a new Python class called myclass. To create an instance of this class in another Python file, simply do the following:
+```python
+test = myclass()
+```
+This line of code calls a special method from the myclass class. A method is a function that is associated with a class and can access/modify any of the specific class variables. The method that the line of code calls above is called the constructor. Every class has a constructor method that initializes any variables for the object and  returns an instance of that class. Below is an example constructor for the myclass object.
+```python
+def __init__(self, arg1, arg2, ...):
+    var1 = arg1
+    var2 = arg2
+    ...
+```
+This constructor is called whenever a new object of that class is created, and can be supplied any number of arguments for use within the method. Methods are very similar to functions, except that they must be defined within the class body. This ensures the relation between the class and the method. Another key difference between class methods and functions is that invoking class methods is done differently. For example use the myclass class we defined prevously. Say that myclass has a method called printHello() that prints "Hello World!" to the command line. To invoke this method you must do the following:
+```python
+test = myclass()  # test now refers to an instance of the myclass object
+test.printHello() # prints "Hello World!" to the command line via myclass method
+```
+In the example above, ```test``` is the object that printHello is invoked on, as described in the [thinkPython textbook](https://greenteapress.com/thinkpython2/thinkpython2.pdf), also known as the 'subject'. The thinkPython textbook explains that "inside the method, the subject is assigned to the first parameter [of the method]" (pg. 158). Therefore, by convention, we set the first paramter of a method definition to a variable called ```self```, which represents the object that the method is being invoked on. The proper method definition of the printHello() method used above would therefore be:
+```python
+def printHello(self):
+    print("Hello World!")
+```
+Being able to properly use classes and their methods in Python allows programmers to model real world objects and break their programs down into logical components. Another powerful use of Python's object oriented design is [inheritance](https://github.com/CS2613-FA2021/journal-entries-EthanG78/wiki/Python#inheritance), which is covered in the next section.
+
+## Inheritance
 
 ---
 Written By: Ethan Garnier
