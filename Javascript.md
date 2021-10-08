@@ -43,3 +43,28 @@ e = 3.14; // This will throw an error
 The ```const``` keyword may also be used when decalring arrays, objects, and functions but that will be discussed in a future section.
 From these three methods, Javascript gives the programmer the option to use what works best for them based on the requirements of their program and that is something that makes programming in Javascript so versatile.
 
+## Types
+As described by [w3schools](https://www.w3schools.com/js/js_datatypes.asp), Javascript types are special in that they are dynamic. This is very different when compared to other programming languages, as this means that a single variable may hold different data types at different points throughout the program!
+```javascript
+let name = "Ethan"
+name = 20
+```
+The above code snippet is completely valid. This example also demonstrates the two base types that Javascript has to offer: numbers and strings. Strings in Javascript, similar to other programming languages, are a series of characters written between single or double quotes. These characters can be indexed to access them individually. Javascript also provides various methods that can operate on strings, such as: substring(), replace(), and toUpperCase().
+```javascript
+let name = "Ethan"
+console.log(name.length) // Prints 5
+console.log(name[2]) // Prints 'h'
+console.log(name.toUpperCase()) // Prints "ETHAN"
+let newName = name.replace("Ethan", "Garnier")
+console.log(newName) // Prints "Garnier"
+```
+The numbers type in Javascript represents all numeric based data. This data can be written with or without a decimal and with or without scientific notation. Javascript does not have different types for different numbers, just this single type. Under the hood, all data stored as the numbers data type is stored as 64-bit floating point numbers following the [IEEE 754 standard](https://en.wikipedia.org/wiki/IEEE_754-1985). Because numbers are stored in 64-bits, this provides integers in Javascript precision up to 15 digits. 
+```javascript
+let age = 20
+let pi = 3.14
+let exp = 55e-6
+let big = 999999999999999 // accurate
+let arith = age + pi
+console.log(arith) // Prints 23.14
+```
+Javascript also provides a Boolean type for True/False value, WIPWIPWIPWIWP
