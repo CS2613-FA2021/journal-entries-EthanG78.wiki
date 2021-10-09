@@ -67,4 +67,41 @@ let big = 999999999999999 // accurate
 let arith = age + pi
 console.log(arith) // Prints 23.14
 ```
-Javascript also provides a Boolean type for True/False value, WIPWIPWIPWIWP
+Javascript also provides types for boolean values, arrays, and [objects](). THIS IS A WIP
+
+## Conditionals
+Javascript provides standard support for conditional statements using the ```if``` statement and the ```switch-case``` statement. All conditional statements require parentheses around their expressions and curly brackets to separate the blocks of code. Javascript differs from Python in the fact that Python only supplies the ```if``` statement and where the syntax is different. This allows for more concise programming where the ```switch-case``` statement may be used. The ```switch-case``` statement is useful when a single expression can take on multiple different values and each value requires different behavior.
+```javascript
+switch(birthdayMonth)
+{
+	case 1:
+		console.log("You were born in January!")
+		break
+	
+	case 2:
+		console.log("You were born in February!")
+		break
+		
+	...
+	
+	default:
+		console.log("Your birthday transcends the calendar year...")
+}
+```
+As can be seen in the code snippet above, the ```switch-case``` statement will evaluate differently based on the value being held by the birthdayMonth variable! There is also a default case that will be evaluated if no other cases are. If a programmer attempted to recreate the above code using ```if``` statements, the code would quickly become congested:
+```javascript
+if (birthdayMonth == 1)
+{
+	console.log("You were born in January!")
+}
+else if (birthdayMonth == 2)
+{
+	console.log("You were born in February!")
+}
+........
+else
+{
+	console.log("Your birthday transcends the calendar year...")
+}
+```
+This is just an example of how Javascript supplies the programmer with tools to write concise and effective programs. In this **case** it has to do with conditionals!
