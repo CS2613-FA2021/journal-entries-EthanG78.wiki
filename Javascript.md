@@ -128,6 +128,19 @@ function add(a, b)
 
 add(9, 10); // Prints 19
 ```
-What if we wanted to use the summed value from the function above instead of just printing it? 
+What if we wanted to use the summed value from the function above instead of just printing it? Well we can! Javascript functions allow for a value or piece of data to be returned from the function call.
+```javascript
+function returnSum(a, b)
+{
+	return a + b;
+}
+
+let value = returnSum(9, 10);
+console.log(value) // Prints 19
+```
+The above code snippet defines a function titled returnSum which returns the sum of the parameters passed. We then store this value within the value variable before printing it. Programmers can take advantage of these basic function concepts in Javascript to write less code, cleaner code, and more effective code. 
+
+## Anonymous Functions
+
 ---
 Author: Ethan Garnier
