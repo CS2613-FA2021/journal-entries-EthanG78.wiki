@@ -105,3 +105,8 @@ else
 }
 ```
 This is just an example of how Javascript supplies the programmer with tools to write concise and effective programs. In this **case** it has to do with conditionals!
+
+## Functions
+
+---
+Author: Ethan Garnier
