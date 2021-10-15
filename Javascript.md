@@ -107,6 +107,27 @@ else
 This is just an example of how Javascript supplies the programmer with tools to write concise and effective programs. In this **case** it has to do with conditionals!
 
 ## Functions
+Similar to other programming languages, Javascript allows for programmers to define blocks of code, known as functions, that can be called multiple times within a program. This promotes the ideology of code reuse and makes writing programs significantly easier.
+```javascript
+function hello()
+{
+	console.log("Hello World!");
+}
+```
+The code snippet above defines a very simple function called hello. When called, this function simply prints "Hello World!". To call, or invoke, a function from within your code simple type out the name of the function with parentheses.
+```javascript
+hello(); // Prints "Hello World!" 
+```
+The parentheses of a function are where parameters may be passed. A function may accept no parameters, or as many as you need. When a function is defined to accept parameters, these parameters can then be used within the block of code as local variables. The code snippet below demonstrates how a function may be defined to accept parameters and how a programmer should pass paramters to a function.
+```javascript
+function add(a, b)
+{
+	let sum = a + b;
+	console.log(sum);
+}
 
+add(9, 10); // Prints 19
+```
+What if we wanted to use the summed value from the function above instead of just printing it? 
 ---
 Author: Ethan Garnier
