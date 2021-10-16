@@ -141,6 +141,10 @@ console.log(value) // Prints 19
 The above code snippet defines a function titled returnSum which returns the sum of the parameters passed. We then store this value within the value variable before printing it. Programmers can take advantage of these basic function concepts in Javascript to write less code, cleaner code, and more effective code. 
 
 ## Anonymous Functions
-
+The previous section outlined how to declare a function in Javascript using the ```function```keyword. These decalred functions were not executed immediately and needed to be invoked using the function name. This section explains how to define Javascript functions as expressions and store them in a variable for use. [W3Schools](https://www.w3schools.com/js/js_function_definition.asp) explains that these are called anonymous functions as they are functions without a name. This is because functions defined as expressions do not need names, they are called using the variable name!
+```javascript
+const sum = function(a, b) {return a + b};
+let x = sum(9, 10); // Stores the sum of 9 + 10 in the variable x
+```
 ---
 Author: Ethan Garnier
