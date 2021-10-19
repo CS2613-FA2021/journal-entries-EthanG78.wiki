@@ -154,7 +154,7 @@ let x = sum(9, 10); // Stores the sum of 9 + 10 in the variable x
 The above code snippet can be seen as very confusing for someone who is not familiar with javascript or anonymous functions. Arrow function expressions omit the function keyword, and can omit the return keyword, and the curly brackets for single line functions. This is a very compact way to write function expressions and is extremely powerful in certain situations. Yet, arrow function expressions come with the following cavet: no binding for ```this``` or ```super``` keywords. It is for that reason that arrow function expressions should not be used for object methods. 
 
 ## Objects
-
+Objects are a key component to Javascript. Besides primitive data types, all Javascript types are Objects. This is very similar to the Java programming language, where all data types (besides primitives) inherit from the Objects class. 
 ## Classes
 
 ## Node
