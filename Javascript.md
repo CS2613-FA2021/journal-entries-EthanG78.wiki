@@ -146,5 +146,17 @@ The previous section outlined how to declare a function in Javascript using the 
 const sum = function(a, b) {return a + b};
 let x = sum(9, 10); // Stores the sum of 9 + 10 in the variable x
 ```
+These function expressions have more than one way of being defined. A concise way of writing function expressions involved using the arrow operator. [The Mozilla web docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) describes these as arrow function expressions, a compact alternative to a traditional function expression. The below code snippet is the arrow function equivalent of the sum function expression defined above. 
+```javascript
+const sum = (a, b) => a + b;
+let x = sum(9, 10); // Stores the sum of 9 + 10 in the variable x
+```
+The above code snippet can be seen as very confusing for someone who is not familiar with javascript or anonymous functions. Arrow function expressions omit the function keyword, and can omit the return keyword, and the curly brackets for single line functions. This is a very compact way to write function expressions and is extremely powerful in certain situations. Yet, arrow function expressions come with the following cavet: no binding for ```this``` or ```super``` keywords. It is for that reason that arrow function expressions should not be used for object methods. 
+
+## Objects
+
+## Classes
+
+## Node
 ---
 Author: Ethan Garnier
