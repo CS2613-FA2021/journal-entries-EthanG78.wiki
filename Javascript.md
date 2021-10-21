@@ -154,7 +154,19 @@ let x = sum(9, 10); // Stores the sum of 9 + 10 in the variable x
 The above code snippet can be seen as very confusing for someone who is not familiar with javascript or anonymous functions. Arrow function expressions omit the function keyword, and can omit the return keyword, and the curly brackets for single line functions. This is a very compact way to write function expressions and is extremely powerful in certain situations. Yet, arrow function expressions come with the following cavet: no binding for ```this``` or ```super``` keywords. It is for that reason that arrow function expressions should not be used for object methods. 
 
 ## Objects
-Objects are a key component to Javascript. Besides primitive data types, all Javascript types are Objects. This is very similar to the Java programming language, where all data types (besides primitives) inherit from the Objects class. 
+Objects are a key component to Javascript. Besides primitive data types, all Javascript types are Objects. This is very similar to the Java programming language, where all data types (besides primitives) inherit from the Objects class. In Javascript, you may create variables that are of the Object data type. Objects as a variable are a sequence of name value pairs. You can create a Javascript object in the following way:
+```javascript
+const myCar = {brand:"Honda", color:"Silver", year:2014}
+const me = {
+	name:"Ethan Garnier",
+	age:20,
+	eye_color:"brown"
+}
+```
+The above code snippet defines two Javascript objects. One of which is a high level description of my car, which includes the brand, color, and year. The other is a high level description of myself, which includes my name, age and eye color! This provides a very powerful tool to the programer. Using Javascript objects, the programmer may create high level definitions of real world objects within their programs! Below is an example of how Javascript objects may be used within a Javascript program.
+```javascript
+const car = {brand:"Honda", color:"red", lastRegistered:}
+```
 ## Classes
 
 ## Node
