@@ -46,26 +46,26 @@ From these three methods, Javascript gives the programmer the option to use what
 ## Types
 As described by [w3schools](https://www.w3schools.com/js/js_datatypes.asp), Javascript types are special in that they are dynamic. This is very different when compared to other programming languages, as this means that a single variable may hold different data types at different points throughout the program!
 ```javascript
-let name = "Ethan"
-name = 20
+let name = "Ethan";
+name = 20;
 ```
 The above code snippet is completely valid. This example also demonstrates the two base types that Javascript has to offer: numbers and strings. Strings in Javascript, similar to other programming languages, are a series of characters written between single or double quotes. These characters can be indexed to access them individually. Javascript also provides various methods that can operate on strings, such as: substring(), replace(), and toUpperCase().
 ```javascript
-let name = "Ethan"
-console.log(name.length) // Prints 5
-console.log(name[2]) // Prints 'h'
-console.log(name.toUpperCase()) // Prints "ETHAN"
-let newName = name.replace("Ethan", "Garnier")
-console.log(newName) // Prints "Garnier"
+let name = "Ethan";
+console.log(name.length); // Prints 5
+console.log(name[2]); // Prints 'h'
+console.log(name.toUpperCase()); // Prints "ETHAN"
+let newName = name.replace("Ethan", "Garnier");
+console.log(newName); // Prints "Garnier"
 ```
 The numbers type in Javascript represents all numeric based data. This data can be written with or without a decimal and with or without scientific notation. Javascript does not have different types for different numbers, just this single type. Under the hood, all data stored as the numbers data type is stored as 64-bit floating point numbers following the [IEEE 754 standard](https://en.wikipedia.org/wiki/IEEE_754-1985). Because numbers are stored in 64-bits, this provides integers in Javascript precision up to 15 digits. 
 ```javascript
-let age = 20
-let pi = 3.14
-let exp = 55e-6
-let big = 999999999999999 // accurate
-let arith = age + pi
-console.log(arith) // Prints 23.14
+let age = 20;
+let pi = 3.14;
+let exp = 55e-6;
+let big = 999999999999999; // accurate
+let arith = age + pi;
+console.log(arith); // Prints 23.14
 ```
 Javascript also provides types for boolean values, arrays, and [objects](). THIS IS A WIP
 
@@ -75,33 +75,33 @@ Javascript provides standard support for conditional statements using the ```if`
 switch(birthdayMonth)
 {
 	case 1:
-		console.log("You were born in January!")
+		console.log("You were born in January!");
 		break
 	
 	case 2:
-		console.log("You were born in February!")
+		console.log("You were born in February!");
 		break
 		
 	...
 	
 	default:
-		console.log("Your birthday transcends the calendar year...")
+		console.log("Your birthday transcends the calendar year...");
 }
 ```
 As can be seen in the code snippet above, the ```switch-case``` statement will evaluate differently based on the value being held by the birthdayMonth variable! There is also a default case that will be evaluated if no other cases are. If a programmer attempted to recreate the above code using ```if``` statements, the code would quickly become congested:
 ```javascript
 if (birthdayMonth == 1)
 {
-	console.log("You were born in January!")
+	console.log("You were born in January!");
 }
 else if (birthdayMonth == 2)
 {
-	console.log("You were born in February!")
+	console.log("You were born in February!");
 }
 ........
 else
 {
-	console.log("Your birthday transcends the calendar year...")
+	console.log("Your birthday transcends the calendar year...");
 }
 ```
 This is just an example of how Javascript supplies the programmer with tools to write concise and effective programs. In this **case** it has to do with conditionals!
@@ -136,7 +136,7 @@ function returnSum(a, b)
 }
 
 let value = returnSum(9, 10);
-console.log(value) // Prints 19
+console.log(value); // Prints 19
 ```
 The above code snippet defines a function titled returnSum which returns the sum of the parameters passed. We then store this value within the value variable before printing it. Programmers can take advantage of these basic function concepts in Javascript to write less code, cleaner code, and more effective code. 
 
@@ -156,19 +156,75 @@ The above code snippet can be seen as very confusing for someone who is not fami
 ## Objects
 Objects are a key component to Javascript. Besides primitive data types, all Javascript types are Objects. This is very similar to the Java programming language, where all data types (besides primitives) inherit from the Objects class. In Javascript, you may create variables that are of the Object data type. Objects as a variable are a sequence of name value pairs. You can create a Javascript object in the following way:
 ```javascript
-const myCar = {brand:"Honda", color:"Silver", year:2014}
+const myCar = {brand:"Honda", color:"Silver", year:2014};
 const me = {
 	name:"Ethan Garnier",
 	age:20,
 	eye_color:"brown"
-}
+};
 ```
 The above code snippet defines two Javascript objects. One of which is a high level description of my car, which includes the brand, color, and year. The other is a high level description of myself, which includes my name, age and eye color! This provides a very powerful tool to the programer. Using Javascript objects, the programmer may create high level definitions of real world objects within their programs! Below is an example of how Javascript objects may be used within a Javascript program.
 ```javascript
-const car = {brand:"Honda", color:"red", lastRegistered:}
+let currentYear = 2021;
+const car = {brand:"Honda", color:"red", lastRegisteredYear:2019};
+if (car.lastRegisteredYear < currentYear)
+{
+	register(car);
+}
 ```
+As can be seen from the above example, you can access specific key value pairs within the objects using the dot notation! In the next section, Javascript classes are explained, which are another way in which programmers can create real world abstractions within their Javascript program.
+
 ## Classes
+Similar to Python, Java, C++, or any other language that supports Object Oriented Programming, Javascript allows for the creation of classes for use within programs. Classes are not an original feature however. [W3Schools](https://www.w3schools.com/js/js_classes.asp) outlines that ECMAScript2015 introduced Javascript classes, which just demonstrates how Javascript is a constantly evolving programming language. The [Mozilla Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) perfectly explains the essence of Javascript classes: "Classes are a template for creating objects". Javascript classes help the programmer define objects, which were explained in the previous section. Yet, classes are not objects. To create a Javascript class, simply create a new Javascript file and use the ```class``` keyword.
+```javascript
+class Person
+{
+	// Code related to class Person
+}
+```
+The above code snippet creates a class called Person. All code related to this class should go between the curly brackets under the definition. The first piece of code that must be added to a class definition is a constructor method. This method allows for the programmer to instantiate class objects in another file or class. An example constructor for our Person class could be the following:
+```javascript
+class Person
+{
+	constructor(name, age)
+	{
+		this._name = name;
+		this._age = age;
+	}
+}
+
+const me = new Person("Ethan", 20);
+```
+Using the constructor, a new person object called 'me' can be created! Yet, we cannot access the specific elements of the class yet. For that, we must create getters and setters. This is similar to other Object Oriented Programming languages, yet Javascript has specific syntax for getter and setter methods.
+```javascript
+class Person
+{
+	constructor(name, age)
+	{
+		this._name = name;
+		this._age = age;
+	}
+	
+	get age()
+	{
+		return this._age;
+	}
+	
+	set age(age)
+	{
+		this._age = age;
+	}
+}
+
+const me = new Person("Ethan", 19);
+if (me.age != 20)
+{
+	me.age = 20;
+}
+```
+By defining methods using the ```get``` and ```set``` keywords, you can define getters and setters for your Javascript classes! This encapsulates the basic ideas around using classes as templates for objects in Javascript. 
 
 ## Node
+mmm node
 ---
 Author: Ethan Garnier
