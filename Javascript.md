@@ -224,7 +224,27 @@ if (me.age != 20)
 ```
 By defining methods using the ```get``` and ```set``` keywords, you can define getters and setters for your Javascript classes! This encapsulates the basic ideas around using classes as templates for objects in Javascript. 
 
-## Node
-mmm node
+## Node.js
+Node is one of the many powerful libraries written for Javascript. Accoring to [Node's website](https://nodejs.org/en/about/), Node is an asynchronous event-driven JavaScript runtime build on [Chrome's V8 Javascript Engine](https://v8.dev/). Node is primarily intended to build scalable backend code for web applications, therefore it is very common in products that use Javascript. Below is an example 'Hello World' Node application taken from their website:
+```javascript
+const http = require('http');
+
+const hostname = '127.0.0.1';
+const port = 3000;
+
+const server = http.createServer((req, res) => {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/plain');
+  res.end('Hello World');
+});
+
+server.listen(port, hostname, () => {
+  console.log(`Server running at http://${hostname}:${port}/`);
+});
+```
+Another excellent use of Node is that it allows a programmer to execute Javascript code directly from their local terminal using the ```node``` command! That was the primary use of node for this assignment. To install node, vist their [download page](https://nodejs.org/en/download/) and download the proper installer based on your local machine. Once installed, simply run the following command to execute javascript code: ```node code.js``` where code.js can be any file containing Javascript! Node is a considerable extension to the already powerful tools that Javascript provides, and any serious Javascript programmer should add Node to their repertoire.
+
+## React
+mmm react!
 ---
 Author: Ethan Garnier
