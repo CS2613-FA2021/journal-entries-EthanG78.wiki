@@ -245,6 +245,6 @@ server.listen(port, hostname, () => {
 Another excellent use of Node is that it allows a programmer to execute Javascript code directly from their local terminal using the ```node``` command! That was the primary use of node for this assignment. To install node, vist their [download page](https://nodejs.org/en/download/) and download the proper installer based on your local machine. Once installed, simply run the following command to execute javascript code: ```node code.js``` where code.js can be any file containing Javascript! Node is a considerable extension to the already powerful tools that Javascript provides, and any serious Javascript programmer should add Node to their repertoire.
 
 ## React
-mmm react!
+Another powerful Javascript library that any serious Javascript developer should know of is React. React is a library built and maintained by Facebook that allows web ([and mobile](https://reactnative.dev/)) developers to create user interfaces. Think of Node.js as the backend code and React as the frontend code. As stated on the [React website](https://reactjs.org/), React allows programmers to build encapsulated components that manage their own state, then compose them to make complex UIs.
 ---
 Author: Ethan Garnier
