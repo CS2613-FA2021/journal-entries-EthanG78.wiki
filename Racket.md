@@ -2,3 +2,38 @@
 
 As described in Prabhakar Ragde's document titled [Teach Yourself Racket](https://cs.uwaterloo.ca/~plragde/flaneries/TYR/), "Racket is a modern functional programming language, a dialect of Lisp and Scheme, good for exploration of ideas and rapid prototyping". Programming languages that employ the functional programming paradigm are less popular when compared to other paradigms, such as object-oriented programming. These functional programming languages, such as Racket, come with many benefits that any experienced programmer would love, but also many drawbacks that could be intimidating to new programmers. This document intends to detail these benefits and drawbacks of Racket as I learn my first ever functional programming language.
 
+## Comments
+Because Racket is a completely new programmig languages, we must start from the beginning. Comments. Comments are an essential part to any programming language that any experienced programmer understands the importance of. Comments allow for programmers to increase readability of their programs and facilitate the sharing of code among other developers. In Racket, single line comments are written with the semicolon:
+```racket
+; This is a single line comment in Racket!
+```
+Racket also allows for multi-line block comments using a combination of the pound symbol and the bitwise OR operator:
+```racket
+#|
+    This is a block comment!
+    I can write stuff on multiple lines!
+    WOOOOOO
+|#
+```
+Racket also comes with a very cool feature called S-expression comments. S-expression comments allow for complete expressions to be discarded during program execution, this is useful for debugging. S-expression comments are written with a semicolon and the pound symbol.
+```racket
+#; (expression to be discarded)
+```
+When S-expression comments say they discard expressions, what exactly qualifies as an expression in Racket? This question is addressed in the following section. 
+
+## Expressions
+A Racket program boils down to a list of expressions which perform some number of actions. This is one of the essential reasons why Racket is a functional programming language. Each expression within a Racket program is evaluated in order, and the result of each expression is printed to the console upon evaluation. As stated in [this document](https://cs.uwaterloo.ca/~plragde/flaneries/TYR/Basics.html#%28part._.Programs__expressions__and_values%29), the simplest form of Racket expression is simply a value. 
+```racket
+7839    ; Integer
+3/4     ; Rational
+1+2i    ; Complex Number
+"Hello" ; String
+```
+Writing values as expressions in your Racket program would simply just print the value back to the console once evaluated. More complicated expressions can be formulated in Racket using a combination of a function with its parameters within a pair of round parentheses! The simplest example of this is using mathmatical functions:
+```racket
+(+ 1 2)         ; Returns the sum of 1 + 2
+(* 3 3)         ; Returns the product of 3 * 3
+(- 3 2)         ; Returns the difference of 3 - 2
+(* 2 (+ 1 3))   ; Returns the expressions 2 * (1 + 3)
+```
+As can be seen from above, these expressions follow the form (f x y), where f is the function and x and y are the parameters for the function. This is completely opposite to other programming languages such as Python or Javascript, which can make Racket a little tricky for newer developers. But this expression form also makes it extremely clear what the function being expressed is. 
