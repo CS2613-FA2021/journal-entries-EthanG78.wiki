@@ -36,4 +36,13 @@ Writing values as expressions in your Racket program would simply just print the
 (- 3 2)         ; Returns the difference of 3 - 2
 (* 2 (+ 1 3))   ; Returns the expressions 2 * (1 + 3)
 ```
-As can be seen from above, these expressions follow the form (f x y), where f is the function and x and y are the parameters for the function. This is completely opposite to other programming languages such as Python or Javascript, which can make Racket a little tricky for newer developers. But this expression form also makes it extremely clear what the function being expressed is. 
+As can be seen from above, these expressions follow the form (f x y), where f is the function and x and y are the parameters for the function. This is completely opposite to other programming languages such as Python or Javascript, which can make Racket a little tricky for newer developers. But this expression form also makes it extremely clear what the function being expressed is. This expression form is used throughout Racekt, and in the next section we can see how it is used to declare variables in Racket. 
+
+## Variables
+Similar to any other programming language, Racket allows programmers to define variables that can store values and be reused throughout the program. To define a variable in Racket, you can use the define function and pass the name of the variable and the value you want to store within the variable. 
+```racket
+(define name "Ethan")
+(define age 20)
+```
+
+ 
