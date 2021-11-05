@@ -44,5 +44,23 @@ Similar to any other programming language, Racket allows programmers to define v
 (define name "Ethan")
 (define age 20)
 ```
+The above code snippet creates two variables called name and age and stores the values "Ethan" and 20 in them respectively. Variables can be defined to hold many of the traditional data types, such as numbers or strings. Racket also provides a list data type that is discussed in the next section. 
 
+## Lists
+As stated in the article [Learn Racket in Y Minutes ](https://learnxinyminutes.com/docs/racket/), lists in Racket are linked-list data structures made of pairs of values and end with null. Lists are declared using the following syntax:
+```racket
+'(1 2 3 4 5)
+```
+The single quotation at the start of the declaration indicates that all values within the parentheses are part of the list. Lists can also be assigned to named variables in the following ways:
+```racket
+(define myList '(1 2 3 4 5))
+(define myList2 (list 1 2 3 4 5))
+```
+In the above code snippet, myList and myList2 contain the exact same elements, myList2 simply uses the ```list``` variadic constructor to create the list. As stated before, lists in Racket are linked-list data structures made of pairs. In Racket, these pairs are defined using the ```cons``` function. The ```cons``` function takes in two elements and creates a pair with them. We can then chain together these ```cons``` expressions to create larger lists!
+```racket
+(cons 1 (cons 2 (cons 3 (cons 4 (cons 5 null))))) ;; Same as '(1 2 3 4 5)'
+```
+Using ```cons``` to create lists may seem like it includes too much overhead, but it proves to be extremely useful when we make use of recursion in Racket. Specifically, when a recursive function is supposed to return a list! Lists are an essential data structure in Racket that are necessary for solving a lot of problems, therefore it is crucial to understand their possibilities if learning Racket. 
+
+## Functions
  
