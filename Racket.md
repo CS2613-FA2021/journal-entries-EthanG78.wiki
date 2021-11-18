@@ -63,4 +63,11 @@ In the above code snippet, myList and myList2 contain the exact same elements, m
 Using ```cons``` to create lists may seem like it includes too much overhead, but it proves to be extremely useful when we make use of recursion in Racket. Specifically, when a recursive function is supposed to return a list! Lists are an essential data structure in Racket that are necessary for solving a lot of problems, therefore it is crucial to understand their possibilities if learning Racket. 
 
 ## Functions
- 
+As was mentioned in the [expressions]() section of this document, functions can be executed in the following form (f x y) where f is the function, and x and y are the parameters. This is perfect for Racket defined functions, but how can a programmer define their own functions? The answer to this question lies in using the define function mentioned earleir. Due to the functional nature of Racket, functions in racket are expressions that are given names and defined within other expressions. There are two ways in which a programmer can define a function in Racket, the first way uses the lambda keyword:
+```racket
+(define print-name (lambda () "Ethan"))
+```
+The code snippet above creates a function that prints my name "Ethan" and assigns this function to the variable print-name. The second, shorthand method of defining this same function in Racket is as follows: 
+```racket
+(define (print-name) "Ethan")
+```
