@@ -98,7 +98,7 @@ The code snippet above defines a Racket function called loop that takes an integ
     [else empty]))
 (create-list 5) ; '(5, 6, 7, 8, 9)'
 ```
-The code snippet above takes advantage of combining the cons keyword and recursion to write functions that can return entire lists of elements! The create-list function also incorporates an important feature in Racket, the conditional.
+The code snippet above takes advantage of combining the cons keyword and recursion to write functions that can return entire lists of elements! Recursion provides programmers with the ability to accomplish more complex tasks in Racket, therefore it is an essential part of the language. On that note, one thing that is often accompanied with recursion in Racket is the conditional statement. The create-list function defined above incorporates Racket's version of the conditional.
 
 ## Conditionals 
 There is no ```if``` in racket, which is different to almost every other programming language I have ever used. Instead, they use the cond keyword along with several expressions in [square brackets]. Each expression in square brackets starts with a true or false statement that decides whether the following expression gets evaluated. This is similar to other programming languages when you write ```if (true or false statement)```. To demonstrate this, below is a simple conditional tree in Javascript:
