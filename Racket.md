@@ -63,11 +63,64 @@ In the above code snippet, myList and myList2 contain the exact same elements, m
 Using ```cons``` to create lists may seem like it includes too much overhead, but it proves to be extremely useful when we make use of recursion in Racket. Specifically, when a recursive function is supposed to return a list! Lists are an essential data structure in Racket that are necessary for solving a lot of problems, therefore it is crucial to understand their possibilities if learning Racket. 
 
 ## Functions
-As was mentioned in the [expressions]() section of this document, functions can be executed in the following form (f x y) where f is the function, and x and y are the parameters. This is perfect for Racket defined functions, but how can a programmer define their own functions? The answer to this question lies in using the define function mentioned earleir. Due to the functional nature of Racket, functions in racket are expressions that are given names and defined within other expressions. There are two ways in which a programmer can define a function in Racket, the first way uses the lambda keyword:
+As was mentioned in the [expressions](https://github.com/CS2613-FA2021/journal-entries-EthanG78/wiki/Racket#expressions) section of this document, functions can be executed in the following form (f x y) where f is the function, and x and y are the parameters. This is perfect for Racket defined functions, but how can a programmer define their own functions? The answer to this question lies in using the define function mentioned earleir. Due to the functional nature of Racket, functions in Racket are expressions that are given names and defined within other expressions. There are two ways in which a programmer can define a function in Racket, the first way uses the lambda keyword:
 ```racket
 (define print-name (lambda () "Ethan"))
 ```
-The code snippet above creates a function that prints my name "Ethan" and assigns this function to the variable print-name. The second, shorthand method of defining this same function in Racket is as follows: 
+This creates a function that prints my name "Ethan" and assigns this function to the variable print-name. The second, shorthand method of defining this same function in Racket is as follows: 
 ```racket
 (define (print-name) "Ethan")
 ```
+This is considerably more concise and easier to read, assume this form will be use for the remainder of this document. If you wish to use parameters within your function definition, they can be included as follows:
+```racket
+(define (double x) (add x x))
+```
+This code snippet defines a function named double and takes in a parameter x. The parameter x is then used within an expression in the function to return x plus x. If a programmer wanted to call the above function in their own code, they would need to follow the (f x y) pattern similar to calling any other Racket function. 
+```racket
+(double 9) ;; Outputs 18
+```
+These are the basics of functions in Racket. Next I will cover recursion as this is an essential concept in Racket that allows programmers to create loops in their program and define more useful functions!
+
+## Recursions 
+As previously mentioned, loops in Racket are accomplished via recursion! Similar to having a loop variable that increments on every pass until it reaches a certain value, we can call a racket expression within itself over and over again as long as a certain loop variable hasn't passed the threshold we have set. Here is an example taken from [learnxinyminutes.com](https://learnxinyminutes.com/docs/racket/):
+```racket
+(define (loop i)
+  (when (< i 10)
+    (printf "i=~a\n" i)
+    (loop (add1 i))))
+(loop 5) ; => i=5, i=6, ...
+```
+The code snippet above defines a Racket function called loop that takes an integer parameter. This function will call itself, incrementing the parameter by one each time, until the parameter is equal to 10. Therefore, by calling ```(loop 5)``` the program will print ```i=5, i=6, i=7, i=8, i=9```. This is the basic structure of a loop in Racket, whatever we insert within the loop expression will be executed as many times as we ask it to be. This idea is crucial to writing complex functions that return lists of multiple items. By taking advantage of recursion, and the previously mentioned cons keyword, we can chain together recursive function calls that return list elements into a list. The below function will return a list of elements from i to 9.
+```racket
+(define (create-list i)
+  (cond
+    [(< i 10) (cons i (create-list (add1 i)))]
+    [else empty]))
+(create-list 5) ; '(5, 6, 7, 8, 9)'
+```
+The code snippet above takes advantage of combining the cons keyword and recursion to write functions that can return entire lists of elements! The create-list function also incorporates an important feature in Racket, the conditional.
+
+## Conditionals 
+There is no ```if``` in racket, which is different to almost every other programming language I have ever used. Instead, they use the cond keyword along with several expressions in [square brackets]. Each expression in square brackets starts with a true or false statement that decides whether the following expression gets evaluated. This is similar to other programming languages when you write ```if (true or false statement)```. To demonstrate this, below is a simple conditional tree in Javascript:
+```javascript
+if (a < b)
+{
+    // Something
+}
+else if (a < c)
+{
+    // Something 2
+}
+else
+{
+    // Something 3
+}
+```
+The equivalent to the above in Racket is as follows:
+```racket
+(cond
+    [(< a b) (Something 3)]
+    [(< a c) (Something 2)]
+    [else (Something 3)])
+```
+Once you familiarize yourself with the above syntax, it is actually extremely easy to follow. I found that using the cond conditional was crucial in almost all aspects of my Racket programming, therefore it is a key part of the language. 
