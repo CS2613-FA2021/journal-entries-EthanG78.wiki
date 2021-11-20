@@ -1,6 +1,9 @@
 # Racket Journal
 
-As described in Prabhakar Ragde's document titled [Teach Yourself Racket](https://cs.uwaterloo.ca/~plragde/flaneries/TYR/), "Racket is a modern functional programming language, a dialect of Lisp and Scheme, good for exploration of ideas and rapid prototyping". Programming languages that employ the functional programming paradigm are less popular when compared to other paradigms, such as object-oriented programming. These functional programming languages, such as Racket, come with many benefits that any experienced programmer would love, but also many drawbacks that could be intimidating to new programmers. This document intends to detail these benefits and drawbacks of Racket as I learn my first ever functional programming language.
+As described in Prabhakar Ragde's document titled [Teach Yourself Racket](https://cs.uwaterloo.ca/~plragde/flaneries/TYR/), "Racket is a modern functional programming language, a dialect of Lisp and Scheme, good for exploration of ideas and rapid prototyping". Racket code can be compiled using tools like raco or [make](https://www.gnu.org/software/make/) which generate their own bytecode, similar to other programming languages like C. Considering this, Racket is still considered a scripting language as its tools come with a handy interactive command line that allows Racket expressions to be executed on the fly. As mentioned by Prabhakar Ragde's document, Racket is a modern functional programming language. Programming languages that employ the functional programming paradigm are less popular when compared to other paradigms, such as object-oriented programming. These functional programming languages, such as Racket, come with many benefits that any experienced programmer would love, but also many drawbacks that could be intimidating to new programmers. This document intends to detail these benefits and drawbacks of Racket as I learn my first ever functional programming language.
+
+## Functional Programing Paradigm
+Within the introduction to this document, it was explained that Racket is considered to be a [Functional Programming Language](https://en.wikipedia.org/wiki/Functional_programming). But what does that mean? Functional programming is yet another paradigm within programming that places the emphasis on functions and subroutines within your program. Functions can have names tied to them, be passed as parameters, and even returned. Many popular programming languages, such as C++, C#, Java, and Go, support certain elements of functional programming while also entertaining other programming paradigms. Racket falls within a category separate from those. Although Racket is considered a multi-paradigm language, Racket lays emphasis on its functional roots and that can be seen in how the code is written. Because of this, Racket may seem intimidating for many programmers. As an experienced programmer, I still encountered some hiccups when learning Racket as it was my first ever functional programming language i've learned! I believe that to become a great programmer you must be experienced in all facets of programming, therefore learning Racket has provided me enormous value since I now have a better understanding of functional programming. 
 
 ## Comments
 Because Racket is a completely new programmig languages, we must start from the beginning. Comments. Comments are an essential part to any programming language that any experienced programmer understands the importance of. Comments allow for programmers to increase readability of their programs and facilitate the sharing of code among other developers. In Racket, single line comments are written with the semicolon:
@@ -131,3 +134,21 @@ Taking a step back from how Racket is written to how you write and run Racket, w
 ![Dr.Racket Environment](http://www.cs.virginia.edu/~evans/cs1120-f11/images/drracket%20startup.png)  
 
 In Dr.Racket's top text area you can edit Racket files (files with the .rkt extension) and run your programs. The bottom text area acts as an output display for your run racket programs, but also as a calculator if you want to run some single Racket expressions! One key feature of Dr.Racket is that it allows you to specify what variant of Racket you wish to use with the ```#lang``` tag. The Racket programming language comes with many different variants, so by specifying which one you wish to use in the ```#lang``` tag, Dr.Racket knows which to use on run. The normal Racket variant used is specified with ```#lang racket```, but some examples of other Racket variants include: ```#lang racket/base``` and ```#land slideshow```. The latter is very useful as it allows the Programmer to draw shapes and colors using Racket. 
+
+## Modules
+As described on [learnxinyminutes.com](https://learnxinyminutes.com/docs/racket/), Racket modules let the programmer organize code into multiple files and reusable libraries. An example of this is how modules were used in part 3 of the Racket assignment to import the required functionality to handle XML files!
+```racket
+(require xml)
+(require xml/path)
+(require rackunit)
+(require explorer)
+```
+Programmers can define their own Racket modules by using the following expression at the top of their file:
+```racket
+(module test racket/base)
+```
+The above code snippet defines a test module based on the racket/base variant of Racket. To consume this module in another Racket program, simply use the require keyword like above!
+```racket
+(require 'test)
+```
+We use the single quote before the module name to imply that this is a local module!
