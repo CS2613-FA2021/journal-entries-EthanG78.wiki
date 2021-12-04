@@ -6,7 +6,7 @@ As described on [Matlab's official website](https://www.mathworks.com/products/m
 Matlab is an interpreted language, similar to Python. Matlab code is interpreted at execution time, so instead of the traditional programming loop for a compiled language like C: write code, compile, link, execute, Matlab's programming loop is: write code, execute. This makes Matlab exceptional for rapid prototyping and quickly putting ideas into code! Although this statement is true, Matlab suffers from one annoying flaw that I have noticed through use: speed. Yes it is possible to quickly write some Matlab code, execute it, and view your output, but once your program begins to grow in complexity and perform increasingly taxing computations, the execution speed of your program will suffer. I believe that you can look at this bottleneck from the point of view that it encourages a programmer to write optomized code, but it is still annoying to deal with and may trouble new developers.  
 
 
-## Syntax
+## The Language
 
 The Matlab syntax is different compared to other languages in its own way. Although some languages like Racket or Python just have a completely different syntax when compared to Java or C++, Matlab has a different syntax because of the different features the language offers. This may be confusing at first, but it is very easy to adapt to. 
 
@@ -35,3 +35,15 @@ disp(myAge); 	% 20
 ```
 
 ### Expressions
+Similar to other programming languages, Matlab allows the programmer to perform mathematical expressions and store the result within a variable.
+```matlab
+x = 10 + 5;		% x = 15
+y = 4  ^ 2;		% y = 16
+z = cos(pi);	% z = -1
+```
+These are some basic math operations that are possible within Matlab. However, due to Matlab's focused use within the domains of engineering and science, Matlab also offers some very exciting operations for its more advanced data types.
+
+### Advanced Data Types
+In my opinion, this is the most exciting part of Matlab. Long gone are the days of coding your own matrix types or having to write your own functions to perform matrix operations, Matlab comes with it ALL. The four big data structures that Matlab offers which set itself apart from other languages are: **Cells**, **Vectors**, **Structures**, and **Matrices**.  
+
+However before explaining these data structures, we must address the, in my opinion, worst part of Matlab. Unlike every other programming language I have ever heard of, Matlab indexes its data structures **STARTING AT 1**. I find this irritating and extremely difficult, if not impossible, to get accustomed to. I still find myself getting runtime errors regarding indexing my data structures at 0. 
