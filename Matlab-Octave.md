@@ -44,6 +44,49 @@ z = cos(pi);	% z = -1
 These are some basic math operations that are possible within Matlab. However, due to Matlab's focused use within the domains of engineering and science, Matlab also offers some very exciting operations for its more advanced data types.
 
 ### Advanced Data Types
-In my opinion, this is the most exciting part of Matlab. Long gone are the days of coding your own matrix types or having to write your own functions to perform matrix operations, Matlab comes with it ALL. The four big data structures that Matlab offers which set itself apart from other languages are: **Cells**, **Vectors**, **Structures**, and **Matrices**.  
+In my opinion, this is the most exciting part of Matlab. Long gone are the days of coding your own matrix types or having to write your own functions to perform matrix operations, Matlab comes with it ALL. The four big data structures that Matlab offers which set itself apart from other languages are: **Cell Array**, **Vectors**, **Structures**, and **Matrices**.  
 
-However before explaining these data structures, we must address the, in my opinion, worst part of Matlab. Unlike every other programming language I have ever heard of, Matlab indexes its data structures **STARTING AT 1**. I find this irritating and extremely difficult, if not impossible, to get accustomed to. I still find myself getting runtime errors regarding indexing my data structures at 0. 
+However before explaining these data structures, we must address the, in my opinion, worst part of Matlab. Unlike every other programming language I have ever heard of, Matlab indexes its data structures **STARTING AT 1**. I find this irritating and extremely difficult, if not impossible, to get accustomed to. I still find myself getting runtime errors regarding indexing my data structures at 0. This is one of the hardest learning curves a new Matlab programmer will face. Eitherway, keep this in mind in the following code examples.  
+
+Cell arrays are an extremely useful data structure that comes with the Matlab language. As taken from [Matlab's documentation](https://www.mathworks.com/help/matlab/ref/cell.html), a cell array is a data type with indexed data containers called cells, where each cell can contain any type of data. Having the ability to hold data of different data types in one indexable container proves to be extremely useful! Below is a code example that demonstrates how to initialize a cell array and access some of its elements:
+```matlab
+C = {}; 									% an empty 0x0 cell array
+data = {'Ethan', 'Garnier', [1 2 3 4]}; % a 1x4 cell array
+disp(data(1,1));							% prints {'Ethan'}
+disp(data{1,2});							% prints 'Garnier'
+disp(data(1,:));							% prints {'Ethan'} {'Garnier'} {[1 2 3 4]}
+```
+A few things to note from the code snippet above: using () brackets to index the cell array returns the elements in cell form, but using {} brackets to index the cell array returns the actual value within the cell itself. This is an important thing to note if you plan on using numerical data within a cell array to perform arithmetic, if that's the case then you need to get the actual value using {} brackets. Also, Matlab allows for programmers to use the colon while indexing values to represent 'all values' similar to Python.  
+
+Vectors are the next important data structure found within Matlab. These are Matlab's version of arrays, but with a twist. By definition, vectors are one-dimensional matrices of values. In other programming languages, we are used to creating arrays which represent single rows, Matlab allows that but also allows the programmer to define vectors to be a single column! The code snippet below demonstrates this:
+```matlab
+vec1 = [1 2 3 4 5 6 7 8 9];				% Defines a row vector
+disp(vec1);								% 1 2 3 4 5 6 7 8 9
+vec2 = [1; 2; 3];						% Defines a column vector
+disp(vec2);								% 1
+										% 2
+										% 3
+```
+Using the semi-colon withing the vector definition allows for us to define column vectors! Something very unique to Matlab.  
+
+Structures present programmers with something familiar if they have written code in any object oriented programming language. [Matlab's documentation](https://www.mathworks.com/help/matlab/ref/struct.html) describes structures as a data type that groups related data using data containers called fields. Each field can contain any type of data. Similar to objects in Java, these fields can then be accessed using the dot operator. 
+```matlab
+person.name = "Ethan";		% Set the name field of structure person to "Ethan"
+person.age = 20;			% Set the age field of structure person to 20
+disp(person);				% 
+							% name: "Ethan"
+							%  age: 20
+```
+
+Matrices are the final data structures provided by Matlab that any new Matlab programmer must learn to fully harness the power of the language. In my opinion, Matlab's implementation of matrices are one of the most attractive parts of the language, as very few other languages provide this sort of support. Matrix math is integral (no pun intended) to many engineering and science fields, therefore this is a key reason why Matlab is often the programming language of choice for those fields. Matlab is literally an abbreviation for ["matrix laboratory"](https://www.mathworks.com/help/matlab/learn_matlab/matrices-and-arrays.html). [Matlab's documentation](https://www.mathworks.com/help/matlab/learn_matlab/matrices-and-arrays.html) actually states that "all Matlab variables are multidimensional arrays, no matter what type of data". Matrices are simply two-dimensional arrays. You can define matrices in matlab in a plethora of ways, as will be demonstrated in the code snippet below. A cool feature provided by Matlab, ontop of the large amount of matrix operations supported (i.e. transpose, invert, etc...) is the fact that there is no need to loop through these matrices when performing mathematical operations! Matlab is configured so that when you add one matrix to another, it will automatically perform the matrix addition of each element! This proves to be UNBELIEVABLY useful. The code snippet below demonstrates some of the things possible using Matlab's matrices:
+```matlab
+z = zeros(5,2);						% Creates a 5x2 matrix of zeros
+y = [1 2 3; 4 5 6; 7 8 9]			% Creates a 3x3 matrix of values
+disp(y)								%	1 2 3
+									%   4 5 6
+									%   7 8 9
+									%
+disp(y * 10);						%	10 20 30
+									%	40 50 60
+									%   70 80 90
+```
