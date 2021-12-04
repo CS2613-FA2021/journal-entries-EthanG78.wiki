@@ -50,8 +50,8 @@ However before explaining these data structures, we must address the, in my opin
 
 Cell arrays are an extremely useful data structure that comes with the Matlab language. As taken from [Matlab's documentation](https://www.mathworks.com/help/matlab/ref/cell.html), a cell array is a data type with indexed data containers called cells, where each cell can contain any type of data. Having the ability to hold data of different data types in one indexable container proves to be extremely useful! Below is a code example that demonstrates how to initialize a cell array and access some of its elements:
 ```matlab
-C = {}; 									% an empty 0x0 cell array
-data = {'Ethan', 'Garnier', [1 2 3 4]}; % a 1x4 cell array
+C = {};										% an empty 0x0 cell array
+data = {'Ethan', 'Garnier', [1 2 3 4]};		% a 1x4 cell array
 disp(data(1,1));							% prints {'Ethan'}
 disp(data{1,2});							% prints 'Garnier'
 disp(data(1,:));							% prints {'Ethan'} {'Garnier'} {[1 2 3 4]}
@@ -60,12 +60,12 @@ A few things to note from the code snippet above: using () brackets to index the
 
 Vectors are the next important data structure found within Matlab. These are Matlab's version of arrays, but with a twist. By definition, vectors are one-dimensional matrices of values. In other programming languages, we are used to creating arrays which represent single rows, Matlab allows that but also allows the programmer to define vectors to be a single column! The code snippet below demonstrates this:
 ```matlab
-vec1 = [1 2 3 4 5 6 7 8 9];				% Defines a row vector
-disp(vec1);								% 1 2 3 4 5 6 7 8 9
-vec2 = [1; 2; 3];						% Defines a column vector
-disp(vec2);								% 1
-										% 2
-										% 3
+vec1 = [1 2 3 4 5 6 7 8 9];			% Defines a row vector
+disp(vec1);							% 1 2 3 4 5 6 7 8 9
+vec2 = [1; 2; 3];					% Defines a column vector
+disp(vec2);							% 1
+									% 2
+									% 3
 ```
 Using the semi-colon withing the vector definition allows for us to define column vectors! Something very unique to Matlab.  
 
