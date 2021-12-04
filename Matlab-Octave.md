@@ -4,3 +4,34 @@ As described on [Matlab's official website](https://www.mathworks.com/products/m
 
 ## How does Matlab run?
 Matlab is an interpreted language, similar to Python. Matlab code is interpreted at execution time, so instead of the traditional programming loop for a compiled language like C: write code, compile, link, execute, Matlab's programming loop is: write code, execute. This makes Matlab exceptional for rapid prototyping and quickly putting ideas into code! Although this statement is true, Matlab suffers from one annoying flaw that I have noticed through use: speed. Yes it is possible to quickly write some Matlab code, execute it, and view your output, but once your program begins to grow in complexity and perform increasingly taxing computations, the execution speed of your program will suffer. I believe that you can look at this bottleneck from the point of view that it encourages a programmer to write optomized code, but it is still annoying to deal with and may trouble new developers.  
+
+
+## Syntax
+
+The Matlab syntax is different compared to other languages in its own way. Although some languages like Racket or Python just have a completely different syntax when compared to Java or C++, Matlab has a different syntax because of the different features the language offers. This may be confusing at first, but it is very easy to adapt to. 
+
+### Comments
+Comments in Matlab are written using the '%' symbol. Multi-line comments are written using the percent symbol along with curly brackets like as follows:
+```matlab
+% This is a single like comment
+
+%{
+This is a multi
+line comment!
+}%
+```
+As with any other language, comments are crucial to readable and understandable code. Therefore, they should not be ignored in matlab, since odds are that you are writing some extremely complicated code. 
+
+### Variables
+Because Matlab is an interpreted language, there is no need to declare the type of your variable when defining it in your .m file. Below I declare a few basic variables:
+```matlab
+myName = "Ethan";
+myAge = 20;
+```
+These are named containers that store the values I set them as. I can now use these variables anywhere in my Matlab program. If I wanted to print these values, I can use the ```disp``` function provided by Matlab.
+```matlab
+disp(myName); 	% Ethan
+disp(myAge); 	% 20
+```
+
+### Expressions
