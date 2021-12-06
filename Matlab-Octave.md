@@ -107,3 +107,15 @@ for i = 1:5
 end
 ```
 Notice that the for loop also has a different format! Instead of declaring a variable and how much to increment it by each loop, simply use the colon operator to denote that the loop variable will loop from 1 to 5.
+
+## Beyond the language
+As mentioned before, Matlab is so much more than a programming language. Matlab is maintained by the American company MathWorks Inc, and they provide services to help programmers extend the capabilities of the Matlab language.
+
+### Add-On Toolboxes
+Bundled with the Matlab programming langauge is an extensible library of add-ons called 'toolboxes' which extend the usability of Matlab with new functions, models, and objects. These can be installed directly within the Matlab editor by going to Home > Add-Ons > Get Add-Ons and searching for your desired toolbox! Some examples of popular toolboxes include:  
+
+- [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html): Add functions for fitting curves to data
+- [Financial Instruments Toolbox](https://www.mathworks.com/products/financial-instruments.html): Adds functions for pricing, modeling, hedging, and managing an instruments portfolio.
+- [RF Toolbox](https://www.mathworks.com/products/rftoolbox.html): Adds functions to model, analye, and visualize networds of radio frequency components.  
+
+These are examples of toolboxes that come with your Matlab license, but it is also possible to install 3rd-party toolboxes by manually adding them to your Matlab installation directory.
