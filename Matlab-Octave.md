@@ -90,3 +90,20 @@ disp(y * 10);						%	10 20 30
 									%	40 50 60
 									%   70 80 90
 ```
+
+### Conditionals & Loops
+Matlab provides the same looping and conditional functionality as many other popular programming languages like Java or C++. This includes, for loops, while loops, if statements, if-else statements, and switch statements to name a few. The one key difference in Matlab is the precence of the ```end``` statement to terminate the loop or conditional. This replaces the need for curly brackets to define the scope of these conditionals and loops! The code snippet below demonstrates this:
+```matlab
+if (x < y)
+	disp("X is less than Y!");
+end
+
+while z < 10
+	z = z + 1;
+end
+
+for i = 1:5
+	disp(i);
+end
+```
+Notice that the for loop also has a different format! Instead of declaring a variable and how much to increment it by each loop, simply use the colon operator to denote that the loop variable will loop from 1 to 5.
